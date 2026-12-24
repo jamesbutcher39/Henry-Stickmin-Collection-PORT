@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <base href="https://cdn.jsdelivr.net/gh/jamesbutcher39/Henry-Stickmin-Collection-PORT/" />
+  <meta name="color-scheme" content="light dark">
+  <title>The Henry Stickmin Collection - Browser Port</title>
+  <meta name="description" content="Play all six original Henry Stickmin games in the browser, preserving the original Flash animation, audio, branching choices and save progression.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1520'/%3E%3Ccircle cx='32' cy='21' r='9' fill='none' stroke='%23f2ecde' stroke-width='4'/%3E%3Cpath d='M32 30v14M32 35l-10 7M32 35l10 7M32 44l-8 12M32 44l8 12' fill='none' stroke='%23e5b354' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./src/styles.css">
+  <script>
+    // Capture the app base before any <base> element is inserted for a game session.
+    window.HENRY_APP_BASE = "https://cdn.jsdelivr.net/gh/jamesbutcher39/Henry-Stickmin-Collection-PORT/"
+    window.RufflePlayer = window.RufflePlayer || {};
+    window.RufflePlayer.config = {
+      publicPath: window.HENRY_APP_BASE + 'runtime/ruffle/0.8.0/',
+      polyfills: false,
+      autoplay: 'on',
+      unmuteOverlay: 'hidden',
+      backgroundExecutionMode: 'mainThread',
+      warnOnUnsupportedContent: true,
+      logLevel: 'warn',
+      letterbox: 'on',
+      openUrlMode: 'confirm',
+      allowNetworking: 'all',
+      allowScriptAccess: true,
+      showSwfDownload: false,
+      preferredRenderer: 'webgl'
+    };
+  </script>
+</head>
+<body>
+  <div id="app" class="app">
+    <main class="viewport" role="main">
+      <section id="stage-frame" class="stage-frame" aria-label="Game stage">
+        <div id="player-mount" class="player-mount"></div>
+      </section>
+    </main>
+
+    <nav class="control-dock" aria-label="Port controls">
+      <span id="session-label" class="sr-only">Preparing runtime</span>
+      <span id="session-chip" class="sr-only">Booting Ruffle 0.8.0</span>
+      <button id="btn-games" class="dock-btn" type="button" aria-haspopup="dialog" aria-expanded="false" title="Games (G)" aria-label="Open game selector">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.4"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.4"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.4"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.4"/></svg>
+        <span class="dock-label">Games</span>
+      </button>
+      <button id="btn-saves" class="dock-btn" type="button" aria-haspopup="dialog" aria-expanded="false" title="Saves (S)" aria-label="Open saves and progress">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h12v15l-6-3.6-6 3.6z"/></svg>
+        <span class="dock-label">Saves</span>
+        <span id="save-dot" class="save-dot" aria-hidden="true"></span>
+      </button>
+      <span class="dock-sep" aria-hidden="true"></span>
+      <button id="btn-mute" class="dock-btn icon-only" type="button" aria-pressed="false" title="Mute or unmute (M)" aria-label="Mute game audio">
+        <svg class="ico-volume-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9.2c1.2 1.7 1.2 4 0 5.6M18.4 6.7c2.7 3 2.7 7.6 0 10.6"/></svg>
+        <svg class="ico-volume-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M16 9.5l4.5 5M20.5 9.5l-4.5 5"/></svg>
+      </button>
+      <button id="btn-fullscreen" class="dock-btn icon-only" type="button" aria-pressed="false" title="Fullscreen (F)" aria-label="Toggle fullscreen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
+      </button>
+      <button id="btn-diagnostics" class="dock-btn icon-only" type="button" title="Diagnostics (D)" aria-label="Open diagnostics">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 10.5v6M12 7.4v.2"/></svg>
+      </button>
+    </nav>
+
+    <div id="loading-overlay" class="overlay loading-overlay" role="status" aria-live="polite">
+      <div class="loading-inner">
+        <div class="loading-brand" aria-hidden="true">
+          <span class="loading-brand-name">Henry <span class="loading-brand-accent">Stickmin</span></span>
+          <span class="loading-brand-sub">Collection</span>
+        </div>
+        <div class="loading-meter">
+          <div class="loading-bar" aria-hidden="true"><span id="loading-bar-fill"></span></div>
+          <div class="loading-meta">
+            <span id="loading-phase" class="loading-phase">Preparing</span>
+            <strong id="loading-progress" class="loading-progress">0%</strong>
+          </div>
+        </div>
+        <h1 id="loading-title" class="sr-only">The Henry Stickmin Collection</h1>
+        <span id="loading-kicker-text" class="sr-only">Loading</span>
+        <p id="loading-detail" class="sr-only">Loading the original games, art and audio.</p>
+        <span id="loading-elapsed" class="sr-only">0:00</span>
+        <p id="loading-hint" class="sr-only"></p>
+      </div>
+    </div>
+
+    <div id="error-overlay" class="overlay error-overlay" role="alertdialog" aria-modal="true" aria-labelledby="error-title" hidden>
+      <div class="error-card">
+        <span class="error-kicker">Runtime report</span>
+        <h2 id="error-title" class="error-title">The game runtime could not start</h2>
+        <p id="error-message" class="error-message"></p>
+        <details id="error-details-box" class="error-details" hidden>
+          <summary>Technical details</summary>
+          <pre id="error-details"></pre>
+        </details>
+        <div class="error-actions">
+          <button id="btn-error-retry" class="primary-btn" type="button">Reload game</button>
+          <button id="btn-error-copy" class="ghost-btn" type="button">Copy details</button>
+          <button id="btn-error-hub" class="ghost-btn" type="button">Try hub session</button>
+        </div>
+      </div>
+    </div>
+
+    <aside id="games-drawer" class="drawer" role="dialog" aria-modal="false" aria-labelledby="games-title" hidden>
+      <div class="drawer-head">
+        <div>
+          <span class="drawer-kicker">The Henry Stickmin Collection</span>
+          <h2 id="games-title">Choose a game</h2>
+        </div>
+        <button class="drawer-close" type="button" data-close-drawer aria-label="Close game selector">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <p class="drawer-note" id="games-note">Jump straight into any case. The original collection menu keeps its normal locks and progression.</p>
+      <div id="games-progress" class="progress-line" hidden></div>
+      <ol id="games-list" class="games-list"></ol>
+      <div class="drawer-foot games-foot">
+        <label class="check-row" for="skip-intro">
+          <input id="skip-intro" type="checkbox">
+          <span>Skip game intros when jumping directly</span>
+        </label>
+        <button id="btn-return-menu" class="ghost-btn" type="button">Return to collection menu</button>
+      </div>
+    </aside>
+
+    <aside id="saves-drawer" class="drawer" role="dialog" aria-modal="false" aria-labelledby="saves-title" hidden>
+      <div class="drawer-head">
+        <div>
+          <span class="drawer-kicker">Stored in this browser</span>
+          <h2 id="saves-title">Saves and progress</h2>
+        </div>
+        <button class="drawer-close" type="button" data-close-drawer aria-label="Close saves panel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <p class="drawer-note">The original games write their own save files. In the browser they are kept in local storage and shared across both runtime sessions.</p>
+      <div class="save-summary" id="save-summary"></div>
+      <div id="save-file-list" class="save-file-list"></div>
+      <div class="drawer-foot save-actions">
+        <div class="save-action-row">
+          <button id="btn-export-saves" class="ghost-btn" type="button">Export saves</button>
+          <button id="btn-import-saves" class="ghost-btn" type="button">Import saves</button>
+          <input id="import-file" type="file" accept="application/json,.json" hidden>
+        </div>
+        <button id="btn-reset-saves" class="danger-btn" type="button">Reset all progress</button>
+        <p class="fine-print">Resetting and importing reload the game runtime so the original SWFs read the new save data.</p>
+      </div>
+    </aside>
+
+    <aside id="diagnostics-panel" class="drawer diagnostics-drawer" role="dialog" aria-modal="false" aria-labelledby="diagnostics-title" hidden>
+      <div class="drawer-head">
+        <div>
+          <span class="drawer-kicker">Port health</span>
+          <h2 id="diagnostics-title">Diagnostics</h2>
+        </div>
+        <button class="drawer-close" type="button" data-close-drawer aria-label="Close diagnostics">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <dl id="diagnostics-list" class="diag-list"></dl>
+      <div class="diag-actions">
+        <button id="btn-copy-diagnostics" class="ghost-btn" type="button">Copy diagnostics</button>
+        <button id="btn-reload-session" class="ghost-btn" type="button">Reload this session</button>
+      </div>
+      <pre id="diagnostics-log" class="diag-log" aria-label="Recent runtime log"></pre>
+    </aside>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <noscript>
+    <div class="noscript">This browser port needs JavaScript enabled to run the original Flash games through Ruffle.</div>
+  </noscript>
+
+  <script src="./runtime/ruffle/0.8.0/ruffle.js"></script>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
