@@ -1,0 +1,192 @@
+{
+  "version": 1,
+  "algorithm": "concatenate-parts-in-order",
+  "chunkSize": 19800000,
+  "threshold": 20000000,
+  "manifest": "chunks/manifest.json",
+  "files": {
+    "Henry.swf": {
+      "size": 166783098,
+      "sha256": "d807f74efc869c1cb2f7f2bb7cd9353efaf9d7c7495b8ae67bcd4786bfc17893",
+      "partCount": 9,
+      "parts": [
+        {
+          "path": "chunks/Henry.swf/part-000.bin",
+          "size": 19800000,
+          "sha256": "6a5c66d0a75ff01d6b2d022bc96ca763a4fe117cb68bb26d471b1301c8bd1c93"
+        },
+        {
+          "path": "chunks/Henry.swf/part-001.bin",
+          "size": 19800000,
+          "sha256": "c2d9c3238d93a2ec200db200f44397e9c823c09945ec0a391725a6c93ffb9ddc"
+        },
+        {
+          "path": "chunks/Henry.swf/part-002.bin",
+          "size": 19800000,
+          "sha256": "3c0e0f9f12a552935a182a234dbe3d0db1dc6c5750ccb4d1f4efe01b03bfd4e7"
+        },
+        {
+          "path": "chunks/Henry.swf/part-003.bin",
+          "size": 19800000,
+          "sha256": "9e8077e6ea31dd1ccdc04394c95f09c25508cc240fdb8e8c655efe491a1b7898"
+        },
+        {
+          "path": "chunks/Henry.swf/part-004.bin",
+          "size": 19800000,
+          "sha256": "00ed755951f80ec3cfa14d7cfbcb334667d53d9bdcd8b821a1d901add9ab9a2c"
+        },
+        {
+          "path": "chunks/Henry.swf/part-005.bin",
+          "size": 19800000,
+          "sha256": "bb8c9447d4ca627f92b9a8cdf0060b4f7cb2abdfa8dcdc49bf488eea78278e90"
+        },
+        {
+          "path": "chunks/Henry.swf/part-006.bin",
+          "size": 19800000,
+          "sha256": "53aa98eddda09194767c9861e2a9d5faec767ea6ec33fa6390f5f49a229e01f0"
+        },
+        {
+          "path": "chunks/Henry.swf/part-007.bin",
+          "size": 19800000,
+          "sha256": "b11b3f9c2445d3002cf34a80ce33c7b42f39bcb71c4575507a82a04d4c4db2a7"
+        },
+        {
+          "path": "chunks/Henry.swf/part-008.bin",
+          "size": 8383098,
+          "sha256": "cd36708aaa6409276617a883ca7ae174d0a1b89f2cf45d353060341043c54a05"
+        }
+      ]
+    },
+    "HenryCtM.swf": {
+      "size": 160444710,
+      "sha256": "d601c30a518261094aabe809d4b8fd1b9aee06b6dc350f1a0fd8f2d4758064ad",
+      "partCount": 9,
+      "parts": [
+        {
+          "path": "chunks/HenryCtM.swf/part-000.bin",
+          "size": 19800000,
+          "sha256": "a9ea66dfee2eeeb88b1a552c1e69de3c2963da78e5ea90abd28ae688f3625858"
+        },
+        {
+          "path": "chunks/HenryCtM.swf/part-001.bin",
+          "size": 19800000,
+          "sha256": "932bc2c7c22877a80d0e96f3e98f72750e75bce3f90151cba10024b954c09e4d"
+        },
+        {
+          "path": "chunks/HenryCtM.swf/part-002.bin",
+          "size": 19800000,
+          "sha256": "df534d2ee7fbecfcebec6366127ced8723f69848eac058a6329632d4e777f0c9"
+        },
+        {
+          "path": "chunks/HenryCtM.swf/part-003.bin",
+          "size": 19800000,
+          "sha256": "8d8c98d0f3bee9439962f641bcd102eafb500c8d1249a329e34c514fed57b22b"
+        },
+        {
+          "path": "chunks/HenryCtM.swf/part-004.bin",
+          "size": 19800000,
+          "sha256": "23e16136e5a31023cc27d87d4a0b34dd20a25d7021939abe6d225cfd54d72a4c"
+        },
+        {
+          "path": "chunks/HenryCtM.swf/part-005.bin",
+          "size": 19800000,
+          "sha256": "1de5595b68b45b01dd4c25365e66a1c00b150ebd5c8446bcbe2990e8f0c5e86d"
+        },
+        {
+          "path": "chunks/HenryCtM.swf/part-006.bin",
+          "size": 19800000,
+          "sha256": "ab21f18c1db0150207c81d0003c73ccd50e868b29df1b3cbd2c1d9aa2f201bf0"
+        },
+        {
+          "path": "chunks/HenryCtM.swf/part-007.bin",
+          "size": 19800000,
+          "sha256": "66be7f478f3cd46d4350f75548f67db9cd4d016043acd7881eec499f4d897edd"
+        },
+        {
+          "path": "chunks/HenryCtM.swf/part-008.bin",
+          "size": 2044710,
+          "sha256": "aecd03ddfe5634b8157a0a23bc74ef3449cb3543c56a46997ee744180c6347b5"
+        }
+      ]
+    },
+    "ctm-session/HenryCtM2.swf": {
+      "size": 165890799,
+      "sha256": "d0a681ac2af784d9c633a099c1a35d029db90fa8dc2b4a7d3d5a5f404ee48f19",
+      "partCount": 9,
+      "parts": [
+        {
+          "path": "chunks/ctm-session/HenryCtM2.swf/part-000.bin",
+          "size": 19800000,
+          "sha256": "227e9e417575e1bab9a05f6379f810786e86af634dd6a5c94a47d960f5642740"
+        },
+        {
+          "path": "chunks/ctm-session/HenryCtM2.swf/part-001.bin",
+          "size": 19800000,
+          "sha256": "85d6b4ba775292a3474f089df7c08b42086df21fa68b5236a3af1611d9fbf04f"
+        },
+        {
+          "path": "chunks/ctm-session/HenryCtM2.swf/part-002.bin",
+          "size": 19800000,
+          "sha256": "18bd6861b76f8cefb113e5a7b3eb785dd032afa900c5da3530c97b3121e0f4f6"
+        },
+        {
+          "path": "chunks/ctm-session/HenryCtM2.swf/part-003.bin",
+          "size": 19800000,
+          "sha256": "555d03784a4c99638a56281545fd9470f4a0f7fccea11b97c585493d6f02377f"
+        },
+        {
+          "path": "chunks/ctm-session/HenryCtM2.swf/part-004.bin",
+          "size": 19800000,
+          "sha256": "6a7ce53503292abdaf7794c5b1963ab8399ad9f5f86437465cd2103313c5e82f"
+        },
+        {
+          "path": "chunks/ctm-session/HenryCtM2.swf/part-005.bin",
+          "size": 19800000,
+          "sha256": "e8adca8fd70782756c0f11abbaafb28da4145dd41a1126b4287c486c969f7424"
+        },
+        {
+          "path": "chunks/ctm-session/HenryCtM2.swf/part-006.bin",
+          "size": 19800000,
+          "sha256": "4c98f6a166fe246b2aa319d61d614407405a854d4e9fcbf1dfec4de4d2a9c84c"
+        },
+        {
+          "path": "chunks/ctm-session/HenryCtM2.swf/part-007.bin",
+          "size": 19800000,
+          "sha256": "2378b14f0bad394bf9fff71a07889884ecc9accf7e41713c49bfc7986dd214f2"
+        },
+        {
+          "path": "chunks/ctm-session/HenryCtM2.swf/part-008.bin",
+          "size": 7490799,
+          "sha256": "04e91e346f8b9b082bc6e3cca1716ce3ed84225ba0e6359998e2abb388ca48bf"
+        }
+      ]
+    },
+    "hub-session/HenryFtC.swf": {
+      "size": 67533732,
+      "sha256": "8be566e5317ef6482e5f1f3779be9d683cb9422d1c9a857b20948e1837784355",
+      "partCount": 4,
+      "parts": [
+        {
+          "path": "chunks/hub-session/HenryFtC.swf/part-000.bin",
+          "size": 19800000,
+          "sha256": "0e66169de44ca0eadcf2cbecdc38c0f56d0d13129d0f4b5c59346bfa671f0af5"
+        },
+        {
+          "path": "chunks/hub-session/HenryFtC.swf/part-001.bin",
+          "size": 19800000,
+          "sha256": "c36ca287c991cda5abd2e425a90fe0672a3e4fea8b52c68365ee7e04d58d0683"
+        },
+        {
+          "path": "chunks/hub-session/HenryFtC.swf/part-002.bin",
+          "size": 19800000,
+          "sha256": "9596758cca6de621e1f3b42f4061d1e069e90a6b03479dae72ac93503bc7af8b"
+        },
+        {
+          "path": "chunks/hub-session/HenryFtC.swf/part-003.bin",
+          "size": 8133732,
+          "sha256": "7776989fb8a1e7a7271b9510764ee58aeb5439fd5eac45b7ea5bc69c99a5b5b9"
+        }
+      ]
+    }
+  }
+}
